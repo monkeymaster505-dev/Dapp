@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #080b18;
+    --foreground: #ffffff;
+    --card: #1c253d;
+    --card-foreground: #ffffff;
+    --popover: #1c253d;
+    --popover-foreground: #ffffff;
+    --primary: #307c97;
+    --primary-foreground: #ffffff;
+    --secondary: #2f4f53;
+    --secondary-foreground: #ffffff;
+    --muted: #2f4f53;
+    --muted-foreground: #828da4;
+    --accent: #3d6576;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #2f4f53;
+    --input: #1c253d;
+    --ring: #307c97;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1c253d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #307c97;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d6576;
+}
+
+/* Disable input number spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Custom focus styles */
+.focus\:ring-0:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
